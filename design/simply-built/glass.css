@@ -1,0 +1,45 @@
+/* Simply Built — shared glass recipe. Every value comes from tokens.css. */
+
+.sb-glass {
+  color: var(--ink);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur-md)) saturate(var(--glass-saturate));
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-rim), var(--glass-lift);
+}
+.sb-glass--strong { background: var(--glass-fill-strong); }
+.sb-glass--flat { box-shadow: var(--glass-rim); }
+
+/* Reduce Transparency: glass becomes an opaque surface. */
+@media (prefers-reduced-transparency: reduce) {
+  .sb-glass, .sb-glass--strong {
+    background: var(--bg-100);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+.sb-focusable:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Preview stage: the app's own ground with accent shapes behind the glass. */
+.sb-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-000);
+  font-family: var(--font-sans);
+  color: var(--ink);
+}
+.sb-stage__blob {
+  position: absolute;
+  border-radius: var(--radius-pill);
+}
+.sb-stage__blob--solder { background: var(--solder); }
+.sb-stage__blob--tide { background: var(--tide); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-glass, .sb-glass * { transition: none !important; }
+}
